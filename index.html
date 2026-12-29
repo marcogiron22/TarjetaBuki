@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>¡Feliz cumpleaños, Buki!</title>
+  <!-- Aquí conectamos la apariencia (CSS) -->
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+
+  <!-- ESCENA 1: el sobre cerrado -->
+  <main id="inicio">
+    <h1>🎁 ¡Buki, tienes una sorpresa especial!</h1>
+
+    <!-- El sobre se dibuja con CSS -->
+    <div id="sobre" aria-hidden="true">
+      <div class="carta">♪</div>
+      <div class="frente"></div>
+      <div class="solapa"></div>
+    </div>
+
+    <button id="abrir">💌 Abrir mi sorpresa</button>
+  </main>
+
+  <!-- ESCENA 2: la tarjeta. Está oculta hasta que se abre el sobre -->
+  <main id="tarjeta" hidden>
+    <h2 id="titulo" tabindex="-1">🎉 ¡Feliz cumpleaños, Buki! 🎂</h2>
+
+    <!-- Las tres fotos. JavaScript las va cambiando -->
+    <div id="fotos">
+      <img src="./img/buki1.jpg" alt="Marco Antonio Solís, primera foto" class="visible">
+      <img src="./img/buki2.jpg" alt="Marco Antonio Solís, segunda foto">
+      <img src="./img/buki3.jpg" alt="Marco Antonio Solís, tercera foto">
+    </div>
+
+    <p id="dedicatoria">Gracias por tantos años de música. ¡Disfruta tu día!</p>
+
+    <!-- Botones de la tarjeta -->
+    <div id="controles">
+      <button id="musica"><span>▶️</span>Reproducir</button>
+      <button id="silencio"><span>🔊</span>Silenciar</button>
+      <button id="repetir"><span>🔁</span>Repetir sorpresa</button>
+      <button id="compartir"><span>💬</span>Compartir por WhatsApp</button>
+    </div>
+
+    <!-- Aquí aparecen los avisos, por ejemplo si no suena la música -->
+    <p id="aviso" role="status"></p>
+  </main>
+
+  <!-- Los globos y el confeti se dibujan encima de todo -->
+  <div id="globos" aria-hidden="true"></div>
+  <canvas id="confeti" aria-hidden="true"></canvas>
+
+  <!-- La canción -->
+  <audio id="cancion" src="./venia.mp3" loop preload="metadata"></audio>
+
+  <!-- Aquí conectamos el comportamiento (JavaScript) -->
+  <script src="./script.js"></script>
+</body>
+</html>
