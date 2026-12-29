@@ -1,0 +1,271 @@
+/* ---------- COLORES DE LA TARJETA ----------
+   Cambia un color aquí y cambia en toda la aplicación */
+:root {
+  --vino: #6b1230;
+  --vino-oscuro: #3a0a1b;
+  --dorado: #d9a441;
+  --crema: #fdf6e6;
+}
+
+/* ---------- BASE ---------- */
+* { box-sizing: border-box; }
+
+[hidden] { display: none !important; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  min-height: 100dvh;   /* la altura real en celulares */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 12px;
+  font-family: Georgia, "Times New Roman", serif;
+  color: var(--vino-oscuro);
+  overflow-x: hidden;
+  /* Fondo degradado que se mueve despacio */
+  background: linear-gradient(120deg, #3a0a1b, #6b1230, #8a4a1f, #3a0a1b);
+  background-size: 300% 300%;
+  animation: fondo 16s ease infinite;
+}
+
+@keyframes fondo {
+  50% { background-position: 100% 50%; }
+}
+
+/* ---------- BOTONES ---------- */
+button {
+  min-height: 46px;
+  padding: 11px 18px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--vino);
+  color: white;
+  font: inherit;
+  font-size: 16px;
+  cursor: pointer;
+  transition: transform 0.2s;
+}
+
+button:hover { transform: translateY(-2px); }
+
+button:focus-visible {
+  outline: 3px solid var(--dorado);
+  outline-offset: 3px;
+}
+
+#abrir {
+  background: darkred;
+  color: white;
+  border: 2px solid var(--dorado);
+  font-size: 20px;
+  padding: 14px 28px;
+}
+
+/* ---------- ESCENA 1: EL SOBRE ---------- */
+#inicio { text-align: center; }
+
+#inicio h1 {
+  margin: 0 0 min(140px, 20vh);
+  color: var(--crema);
+  font-size: clamp(26px, 6vw, 42px);
+}
+
+#sobre {
+  position: relative;
+  width: min(300px, 70vw, 48vh);
+  aspect-ratio: 3 / 2;
+  margin: 0 auto 44px;
+  background: #e8d3a4;
+  border-radius: 10px;
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.4);
+  cursor: pointer;
+  transition: transform 0.3s;
+}
+
+#sobre:hover { transform: translateY(-6px) rotate(-1deg); }
+
+.carta {
+  position: absolute;
+  inset: 8% 7%;
+  display: grid;
+  place-items: center;
+  background: white;
+  border-radius: 6px;
+  color: var(--dorado);
+  font-size: 54px;
+  transition: transform 0.8s 0.5s;
+}
+
+.frente, .solapa {
+  position: absolute;
+  inset: 0;
+  border-radius: 10px;
+}
+
+/* clip-path recorta la figura para que parezca un sobre */
+.frente {
+  background: var(--crema);
+  clip-path: polygon(0 0, 50% 55%, 100% 0, 100% 100%, 0 100%);
+}
+
+.solapa {
+  background: var(--dorado);
+  clip-path: polygon(0 0, 100% 0, 50% 62%);
+  transform-origin: top;
+  transition: transform 0.6s;
+}
+
+/* JavaScript agrega la clase "abierto" y el sobre se abre */
+#sobre.abierto .solapa { transform: scaleY(-1); z-index: -1; }
+#sobre.abierto .carta  { transform: translateY(-48%); }
+
+/* ---------- ESCENA 2: LA TARJETA ----------
+   Mide lo mismo que la pantalla, así no hay que desplazarse */
+#tarjeta {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  width: min(760px, 100%);
+  height: calc(100vh - 24px);
+  height: calc(100dvh - 24px);
+  max-height: 860px;
+  padding: clamp(14px, 3vh, 28px) clamp(12px, 4vw, 32px);
+  text-align: center;
+  background: var(--crema);
+  border: 3px solid var(--dorado);
+  border-radius: 24px;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+  animation: aparecer 0.8s ease both;
+}
+
+#titulo {
+  margin: 0;
+  color: var(--vino);
+  font-size: min(38px, 5.3vw);   /* se achica en el celular */
+  line-height: 1.2;
+  white-space: nowrap;           /* siempre en una sola línea */
+  outline: none;
+}
+
+/* Las fotos ocupan todo el espacio que sobra */
+#fotos {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  background: var(--vino-oscuro);
+  border: 5px solid white;
+  border-radius: 16px;
+  box-shadow: 0 0 0 3px var(--dorado);
+  overflow: hidden;
+}
+
+/* "contain" muestra la foto completa, sin deformarla ni cortarla */
+#fotos img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  opacity: 0;
+  transition: opacity 0.9s;
+}
+
+#fotos img.visible { opacity: 1; }
+
+#dedicatoria {
+  margin: 0;
+  font-size: clamp(17px, 2.4vh, 21px);
+  line-height: 1.35;
+  text-wrap: balance;            /* reparte el texto en líneas parejas */
+  animation: aparecer 1.4s 0.9s ease both;
+}
+
+/* Los cuatro botones van en una sola fila */
+#controles {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+}
+
+#controles button {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  min-height: 72px;
+  padding: 7px 3px;
+  border-radius: 14px;
+  font-family: Arial, sans-serif;
+  font-size: 13px;
+  line-height: 1.15;
+}
+
+#controles span { font-size: 21px; line-height: 1; }
+
+#aviso { margin: 0; font-size: 15px; }
+#aviso:empty { display: none; }
+
+@keyframes aparecer {
+  from { opacity: 0; transform: translateY(24px); }
+}
+
+/* ---------- GLOBOS Y CONFETI ---------- */
+#confeti, #globos {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  pointer-events: none;   /* dejan pasar los clics a los botones */
+}
+
+.globo {
+  position: absolute;
+  bottom: -160px;
+  width: 54px;
+  height: 68px;
+  border-radius: 50% 50% 48% 48%;
+  box-shadow: inset -8px -8px 14px rgba(0, 0, 0, 0.18);
+  animation: subir linear both;
+}
+
+/* El hilo del globo */
+.globo::after {
+  content: "";
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  width: 1px;
+  height: 60px;
+  background: rgba(255, 255, 255, 0.7);
+}
+
+@keyframes subir {
+  to { transform: translate(30px, calc(-100vh - 320px)); }
+}
+
+/* ---------- CELULAR ACOSTADO: la foto a un lado ---------- */
+@media (max-height: 480px) and (orientation: landscape) {
+  #tarjeta {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: 1fr auto auto auto 1fr;
+    gap: 8px 16px;
+    padding: 12px;
+  }
+  #fotos { grid-column: 1; grid-row: 1 / -1; }
+  #titulo { grid-column: 2; grid-row: 2; font-size: min(24px, 2.6vw); }
+  #dedicatoria { grid-column: 2; grid-row: 3; }
+  #controles { grid-column: 2; grid-row: 4; }
+  #controles button { font-size: 12px; }
+  #aviso { grid-column: 2; grid-row: 5; }
+  #inicio h1 { font-size: 22px; margin-bottom: 26vh; }
+  #sobre { width: 40vh; margin-bottom: 16px; }
+}
+
+/* ---------- PERSONAS QUE PREFIEREN MENOS MOVIMIENTO ---------- */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
